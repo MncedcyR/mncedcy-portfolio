@@ -1,0 +1,20 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#00ffff"/>
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00ffff"/>
+        </filter>
+    </defs>
+
+    <!-- Background Circle -->
+    <circle cx="60" cy="60" r="58" fill="none" stroke="#00fff" stroke-width="2" />
+
+    <!-- Person Icon (head + shoulders) -->
+    <circle cx="60" cy="50" r="8" fill="#00ffff" filter="url(#glow)" />
+    <path d="M48 70 Q60 60 72 70" stroke="#00ffff" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#glow)" />
+
+    <!-- Text: HIRE ME -->
+    <text x="60" y="95" text-anchor="middle" font-size="16" font-family="Poppy, sans-serif" fill="#00ffff" filter="url(#glow)">
+        HIRE ME
+    </text>
+</svg>

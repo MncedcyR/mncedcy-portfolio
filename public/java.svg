@@ -1,0 +1,23 @@
+<svg width="43" height="42" viewBox="0 0 43 42" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <!-- Background Glow -->
+    <path
+            opacity="0.05"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.5 0C5.42 0 0.5 4.92 0.5 11V31C0.5 37.08 5.42 42 11.5 42H31.5C37.58 42 42.5 37.08 42.5 31V11C42.5 4.92 37.58 0 31.5 0H11.5Z"
+            fill="#2EF2FF"
+    />
+
+    <!-- Oval Badge -->
+    <ellipse cx="21.5" cy="21" rx="10.5" ry="6" fill="#232531" />
+
+    <!-- PHP Text -->
+    <text x="21.5" y="23.5"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="8"
+          fill="#2EF2FF"
+          font-weight="bold">
+        PHP
+    </text>
+</svg>

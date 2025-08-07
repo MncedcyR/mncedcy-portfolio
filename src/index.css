@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&display=swap');
+@import "tailwindcss";
+@theme {
+    --font-inter: "Inter", sans-serif;
+    --font-poppins: "Poppins", sans-serif;
+
+    /* Colors */
+    --color-p1: #2EF2FF;
+    --color-p2: #3C52D9;
+    --color-p3: #C8EA80;
+    --color-p4: #EAEDFF;
+    --color-p5: #C4CBF5;
+    --color-s1: #080D27;
+    --color-s2: #0C1838;
+    --color-s3: #334679;
+    --color-s4: #1959AD;
+    --color-s5: #263466;
+    --color-black: #000000;
+    --color-black-100: #05091D;
+
+    /* Shadows */
+    --shadow-100: 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 16px 24px rgba(0, 0, 0, 0.25), inset 0px 3px 6px #1959AD;
+    --shadow-200: 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 16px 24px rgba(0, 0, 0, 0.25), inset 0px 4px 10px #3391FF;
+    --shadow-300: 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 16px 24px rgba(0, 0, 0, 0.25), inset 0px 3px 6px #1959AD;
+    --shadow-400: inset 0px 2px 4px 0 rgba(255, 255, 255, 0.05);
+    --shadow-500: 0px 16px 24px rgba(0, 0, 0, 0.25), 0px -14px 48px rgba(40, 51, 111, 0.7);
+
+    /* Spacing */
+    --spacing-1-5: 20%;
+    --spacing-2-5: 40%;
+    --spacing-3-5: 60%;
+    --spacing-4-5: 80%;
+    --spacing-3-20: 15%;
+    --spacing-7-20: 35%;
+    --spacing-9-20: 45%;
+    --spacing-11-20: 55%;
+    --spacing-13-20: 65%;
+    --spacing-15-20: 75%;
+    --spacing-17-20: 85%;
+    --spacing-19-20: 95%;
+    --spacing-22: 88px;
+    --spacing-100: 100px;
+    --spacing-512: 512px;
+    --spacing-330: 330px;
+    --spacing-388: 388px;
+    --spacing-400: 400px;
+    --spacing-440: 440px;
+    --spacing-640: 640px;
+    --spacing-960: 960px;
+    --spacing-1230: 1230px;
+
+    /* Z-index */
+    --z-1: 1;
+    --z-2: 2;
+    --z-4: 4;
+
+    /* Line Height */
+    --line-12: 48px;
+
+    /* Border Radius */
+    --radius-14: 14px;
+    --radius-20: 20px;
+    --radius-40: 40px;
+    --radius-half: 50%;
+    --radius-7xl: 40px;
+
+    /* Flex */
+    --flex-50: 0 0 50%;
+    --flex-320: 1px 0 320px;
+    --flex-300: 0 0 300px;
+    --flex-540: 0 0 540px;
+    --flex-280: 0 0 280px;
+    --flex-256: 0 0 256px;
+    --flex-100: 0 0 100%;
+}
+
+@layer base {
+    html {
+        @apply bg-s1 px-5;
+    }
+    body {
+        @apply font-poppins text-[12px] tracking-[-0.03em] text-s1;
+    }
+    li{
+       @apply p-1.5 cursor-pointer;
+    }
+}
+@layer components {
+}
+@layer utilities {
+    .container {
+        @apply mx-auto max-w-[1252px] px-16 max-xl:px-10 max-lg:px-6 max-sm:px-4;
+    }
+
+    .auto-type{
+        @apply leading-tight
+        ;
+    }
+
+    .nav-active {
+        @apply text-p1;
+    }
+
+    .nav-li {
+        @apply relative flex flex-1 items-center space-x-5 justify-between mx-4 max-lg:flex-col max-lg:items-start;
+    }
+
+    .icon-li {
+        @apply flex items-center justify-center p-2 rounded-[50%] border-2 border-b-p1;
+    }
+
+    .nav-logo {
+        @apply relative flex flex-1 items-center justify-center;
+    }
+
+    .dot {
+        @apply size-1.5 rounded-full bg-p2 max-lg:hidden;
+    }
+    .hero-img_res {
+        @apply max-lg:-top-40 max-lg:left-[calc(50%-280px)] max-lg:w-[1160px] max-md:bottom-[-590px] max-md:left-[calc(50%-390px)] max-md:top-auto;
+    }
+
+    /*.polygon{*/
+    /*    clip-path: polygon(75% 0%,100% 50%,75% 100%, 0% 100%,25% 50%,0% 0%);*/
+    /*}*/
+
+    .hero-img{
+        @apply absolute top-35 right-50 flex items-center justify-center ;
+    }
+
+    /* START of Gradients */
+    .g1 {
+        background: linear-gradient(rgba(196, 203, 245, 0.5), transparent);
+    }
+
+    .g2 {
+        background: linear-gradient(#3062a3, #19549f);
+    }
+
+    .g3 {
+        background: linear-gradient(#3c52d9, #0c1838);
+    }
+
+    .g4 {
+        background: linear-gradient(#253575, #162561);
+    }
+
+    .g5 {
+        background: linear-gradient(#334679, #162561);
+    }
+
+    .g6 {
+        background: linear-gradient(#334679, #0c1838);
+    }
+
+    .g7 {
+        background: linear-gradient(#1b275a, #0e1434);
+    }
+
+    .g8 {
+        background: linear-gradient(to right, transparent, #2ef2ff, transparent);
+    }
+
+
+    .g9 {
+        background: linear-gradient(#080d27, transparent);
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        width: 250px;
+        height: 130%;
+        background-image: linear-gradient(45deg, rgb(0, 183, 255), rgb(255, 48, 255));
+        animation: rotBGimg 7s linear infinite;
+        transition: all 0.8s linear;
+        border-radius: 50%;
+    }
+
+    .card::after {
+        content: '';
+        position: absolute;
+        background: #07182E;
+        inset: 5px;
+        border-radius: 50%;
+    }
+
+    @keyframes rotBGimg {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /*START of Custom Button*/
+    .inner-before::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.5s;
+        background: linear-gradient(#1b275a, #0e1434);
+    }
+
+    .glow-before::before {
+        content: '';
+        position: absolute;
+        left: 40%;
+        top: 0;
+        z-index: 4;
+        height: 2px;
+        width: 60%;
+        opacity: 0;
+        transition: all 0.5s ease;
+        background: linear-gradient(to right, transparent, #2ef2ff, transparent);
+    }
+
+    .glow-after::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 1rem; /* left-4 = 1rem */
+        z-index: 4;
+        height: 2px;
+        width: 35%; /* approximate for w-7/20 */
+        opacity: 0;
+        transition: all 0.5s;
+        background: linear-gradient(to right, transparent, #2ef2ff, transparent);
+    }
+
+    .group:hover .glow-before::before {
+        left: 1rem;
+        opacity: 0.4;
+    }
+
+    .group:hover .glow-after::after {
+        left: 60%;
+        opacity: 0.4;
+    }
+
+    /*END of Custom Button*/
+
+    /*.orbit {*/
+    /*    position: absolute;*/
+    /*    border-radius: 50%;*/
+    /*    border: 2px solid #2EF2FF;*/
+    /*    transform-style: preserve-3d;*/
+    /*    animation: rotateXYZ 10s linear infinite;*/
+    /*    perspective: 1000px;*/
+    /*}*/
+
+    /*.orbit-one {*/
+    /*    width: 200%;*/
+    /*    height: 60%;*/
+    /*    animation-duration: 1.9s;*/
+    /*}*/
+
+    /*.orbit-two {*/
+    /*    width: 160%;*/
+    /*    height: 80%;*/
+    /*    animation-duration: 1.8s;*/
+    /*    animation-direction: reverse;*/
+    /*}*/
+
+    /*.orbit-three {*/
+    /*    width: 120%;*/
+    /*    height: 100%;*/
+    /*    animation-duration: 2.9s;*/
+    /*}*/
+
+    /*@keyframes rotateXYZ {*/
+    /*    0% {*/
+    /*        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);*/
+    /*    }*/
+    /*    100% {*/
+    /*        transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);*/
+    /*    }*/
+    /*}*/
+
+}

@@ -1,0 +1,16 @@
+<svg width="43" height="42" viewBox="0 0 43 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background Glow -->
+    <path
+            opacity="0.05"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.5 0C5.42487 0 0.5 4.92487 0.5 11V31C0.5 37.0751 5.42487 42 11.5 42H31.5C37.5751 42 42.5 37.0751 42.5 31V11C42.5 4.92487 37.5751 0 31.5 0H11.5Z"
+            fill="#2EF2FF"
+    />
+    <!-- Core Circle -->
+    <circle cx="21.5" cy="21" r="4.5" fill="#2EF2FF" />
+    <!-- Orbital Rings -->
+    <ellipse cx="21.5" cy="21" rx="10.5" ry="4.5" stroke="#2EF2FF" stroke-width="2" transform="rotate(60 21.5 21)" />
+    <ellipse cx="21.5" cy="21" rx="10.5" ry="4.5" stroke="#2EF2FF" stroke-width="2" transform="rotate(-60 21.5 21)" />
+    <ellipse cx="21.5" cy="21" rx="10.5" ry="4.5" stroke="#2EF2FF" stroke-width="2" />
+</svg>
