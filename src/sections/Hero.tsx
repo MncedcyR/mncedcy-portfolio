@@ -13,6 +13,15 @@ const Hero = () => {
     const el = useRef(null);
     const [monthly, setMonthly] = useState(false);
 
+    // Changing this value forces <CountUp> to restart
+    const [loopKey, setLoopKey] = useState(0);
+
+    // Whenever the billing cycle flips, restart immediately
+    useEffect(() => {
+        setLoopKey(k => k + 1);
+    }, [monthly]);
+
+
     useEffect(() => {
         const typed = new Typed(el.current, {
             strings: ["Software Engineer", "Web Developer", "Cloud Developer","Freelancer"],
@@ -119,7 +128,7 @@ const Hero = () => {
                         <div className="hero-img max-lg:absolute max-lg:top-40 max-lg:left-20">
                             <div className="relative flex justify-center items-center overflow-hidden size-80
                                             rounded-full p-[6px] card ring-[1px]
-                                              shadow-[0_0_35px_10px_rgba(0,191,255,0.9)]">
+                                              shadow-[0_0_25px_5px_rgba(0,191,255,0.9)]">
                                 <div className="absolute inset-0 flex justify-center items-center z-2 hidden">
                                     <div className="orbit orbit-one"/>
                                     <div className="orbit orbit-two"/>
@@ -131,26 +140,99 @@ const Hero = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="relative w-full mt-10">
-                        <div className="relative grid grid-cols-4   w-full py-8 ">
+                    <div className="relative w-full mt-25">
+                        <div className="relative grid grid-cols-4   w-full py-7 pl-20 rounded-xl bg-s2 backdrop-blur-[2px]
+                         shadow-[0_0_15px_2px_rgba(0,191,255,0.9)] ">
                             {plans.map((plan) => (
                                 <>
-                                    <div className="flex items-start text-white  font-bold font-mono ">
-                                        <Marker />
+                                    <div className="flex flex-col items-start text-white  font-bold font-stretch-condensed font-mono ">
+                                        <div  className="text-3xl">
+                                            <CountUp
+                                                key={`${monthly}-${loopKey}`}
+                                                start={plan.initialValue}
+                                                end={monthly ? plan.initialValue : plan.yearsOfExpirience}
+                                                duration={10}
+                                                preserveValue
+                                                onEnd={() => {
+                                                    // Pause 5 seconds at the final value, then bump loopKey
+                                                    setTimeout(() => {
+                                                        setLoopKey(k => k + 1);
+                                                    }, 5000);
+                                                }}
+                                                className="text-3xl mr-1"
+                                            />
+                                            +
+                                        </div>
+                                        <div className="mt-2 text-center uppercase">{plan.expirinceTitle}</div>
+                                    </div>
+                                    <div className="flex flex-col items-start text-white  font-bold font-mono ">
+                                        <div  className="text-3xl">
                                         <CountUp
-                                        start={plan.priceMonthly}
-                                        end={monthly ? plan.priceMonthly : plan.priceYearly}
-                                        duration={10}
-                                        preserveValue
-                                             className="mr-5 text-3xl mx-4"/>
-                                        <div>
-                                            {plan.title}
+                                            key={`${monthly}-${loopKey}`}
+                                            start={plan.initialValue}
+                                            end={monthly ? plan.initialValue : plan.completedProjects}
+                                            duration={10}
+                                            preserveValue
+                                            onEnd={() => {
+                                                // Pause 5 seconds at the final value, then bump loopKey
+                                                setTimeout(() => {
+                                                    setLoopKey(k => k + 1);
+                                                }, 5000);
+                                            }}
+                                            className="mr-1 text-3xl"
+                                        />+
+                                        </div>
+                                        <div className="mt-2 uppercase text-center">{plan.projectsTitle}</div>
+                                    </div>
+                                    <div className="flex flex-col items-start text-white  font-bold font-mono ">
+                                        <div  className="text-3xl">
+                                        <CountUp
+                                            key={`${monthly}-${loopKey}`}
+                                            start={plan.initialValue}
+                                            end={monthly ? plan.initialValue: plan.awardedCertificate}
+                                            duration={10}
+                                            preserveValue
+                                            useEasing={false}
+                                            onEnd={() => {
+                                                // Pause 5 seconds at the final value, then bump loopKey
+                                                setTimeout(() => {
+                                                    setLoopKey(k => k + 1);
+                                                }, 5000);
+                                            }}
+                                            className="mr-1 text-3xl"
+                                        />
+                                            +
+                                        </div>
+
+                                        <div className="mt-2">
+                                            {plan.awardsTitle}
 
                                         </div>
                                     </div>
-                                    <div className="flex items-start"><Marker/></div>
-                                    <div className="flex items-start"><Marker/></div>
-                                    <div className="flex items-start"><Marker/></div>
+                                    <div className="flex flex-col items-start text-white  font-bold font-mono ">
+                                        <div  className="text-3xl">
+                                        <CountUp
+                                            key={`${monthly}-${loopKey}`}
+                                            start={plan.initialValue}
+                                            end={monthly ? plan.initialValue : plan.clients}
+                                            duration={10}
+                                            preserveValue
+                                            onEnd={() => {
+                                                // Pause 5 seconds at the final value, then bump loopKey
+                                                setTimeout(() => {
+                                                    setLoopKey(k => k + 1);
+                                                }, 5000);
+                                            }}
+                                            className="mr-1 text-3xl"
+                                        />
+                                            +
+                                        </div>
+
+                                        <div className="mt-2">
+                                            {plan.clientTitle}
+
+                                        </div>
+                                    </div>
                                 </>
                                 ))}
                         </div>

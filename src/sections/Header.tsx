@@ -32,7 +32,6 @@ const Header = () => {
             spy={true}
             smooth={true}
             offset={-100}
-
             activeClass="nav-active"
             className="base-bold text-p4 uppercase transition-colors duration-500 cursor-pointer hover:text-p1 max-lg:my-4 max-lg:h5"
         >
@@ -45,7 +44,7 @@ const Header = () => {
         <header
             className={clsx(
                 "fixed top-0 left-0 z-50 w-full py-3 transition-all duration-500 max-lg:py-4",
-                hasScroll && "py-2 bg-black-100 backdrop-blur-[8px]",
+                hasScroll && "py-1 bg-black-100 backdrop-blur-[8px]",
             )}
         >
             <div
@@ -60,9 +59,7 @@ const Header = () => {
                         Dev</span>
                         Mncedcy R</h1>
 
-                <span className="py-2">
-                             <Marker />
-                         </span>
+                <span className="py-2"><Marker /></span>
                     <ul className="flex max-lg:block max-lg:px-12 border-1 border-s3 rounded-7xl ">
                         <li className="nav-li">
                             <NavLink title="hero" />
