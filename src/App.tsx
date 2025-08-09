@@ -1,6 +1,6 @@
 import Header from './sections/Header.tsx'
 import Hero from "./sections/Hero.tsx";
-import Education from "./sections/Education.tsx";
+import Resume from "./sections/Resume.tsx";
 
 function App() {
 
@@ -9,7 +9,7 @@ function App() {
       <main >
         <Header />
         <Hero />
-        <Education />
+        <Resume />
     </main>
 
   )
