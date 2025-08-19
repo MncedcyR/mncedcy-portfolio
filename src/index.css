@@ -85,10 +85,6 @@
     li{
        @apply p-1.5 cursor-pointer;
     }
-
-    h3{
-
-    }
 }
 @layer components {
 }
@@ -98,7 +94,7 @@
     }
 
     .h3 {
-        @apply text-[36px] font-semibold leading-[56px] tracking-[-0.02em];
+        @apply text-[30px] font-semibold leading-[56px] tracking-[-0.02em];
     }
 
 
@@ -134,6 +130,15 @@
         @apply max-lg:-top-40 max-lg:left-[calc(50%-280px)] max-lg:w-[1160px] max-md:bottom-[-590px] max-md:left-[calc(50%-390px)] max-md:top-auto;
     }
 
+    .violet-gradient {
+        background: #804dee;
+        background: linear-gradient(-90deg, #804dee 0%, rgba(60, 51, 80, 0) 100%);
+        background: -webkit-linear-gradient(
+                -90deg,
+                #804dee 0%,
+                rgba(60, 51, 80, 0) 100%
+        );
+    }
     /*.polygon{*/
     /*    clip-path: polygon(75% 0%,100% 50%,75% 100%, 0% 100%,25% 50%,0% 0%);*/
     /*}*/
@@ -269,6 +274,7 @@
     .pricing-bg {
         @apply pointer-events-none absolute -bottom-16 left-[calc(50%-480px)] z-2 mx-auto w-960;
     }
+
 
 
     /*END of Custom Button*/
