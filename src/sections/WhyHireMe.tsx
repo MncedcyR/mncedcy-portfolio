@@ -21,14 +21,29 @@ const WhyHireMe = ({index}) => {
 
   const [ref, inView] = useInView({
     triggerOnce: false, // 👈 allow re-triggering if needed
-    threshold: 0.3,
+    threshold: 0.0,
   });
 
-  const containerVariants = {
-    hidden: {},
-    show: {
+  const containerVariants = (staggerChildren) => {
+    return {
+      hidden: {},
+      show: {
+        transition: {
+          staggerChildren: staggerChildren,
+        },
+      },
+    }
+
+  };
+
+  const headingVariants = {
+    hidden: { opacity: 0, y: -40 },
+    visible: {
+      opacity: 1,
+      y: 0,
       transition: {
-        staggerChildren: 0.2,
+        duration: 0.8,
+        ease: "easeOut",
       },
     },
   };
@@ -43,7 +58,7 @@ const WhyHireMe = ({index}) => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            variants={containerVariants}
+            variants={containerVariants(0.3)}
             className="space-y-4"
         >
           <motion.p
@@ -55,7 +70,7 @@ const WhyHireMe = ({index}) => {
           </motion.p>
 
           <motion.div
-              variants={containerVariants}
+              variants={containerVariants(0.8)}
               className="grid grid-cols-2 justify-between gap-4"
           >
             {[...Array(4)].map((_, index) => (
@@ -82,9 +97,10 @@ const WhyHireMe = ({index}) => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            variants={containerVariants}
+            variants={containerVariants(0.8)}
             className="space-y-4"
         >
+
           {/* Intro Paragraph */}
           <motion.p
               variants={itemVariants}
@@ -96,7 +112,6 @@ const WhyHireMe = ({index}) => {
 
           {/* Experience Grid */}
           <motion.div
-              variants={containerVariants}
               className="grid grid-cols-2 justify-between gap-4"
           >
             {[...Array(3)].map((_, index) => (
@@ -125,7 +140,7 @@ const WhyHireMe = ({index}) => {
             initial="hidden"
             animate="show"
             exit="hidden"
-            variants={fadeIn("right", "tween", 0.5, 2.25)}
+            variants={fadeIn("bottom", "spring", 0.5, 2.25)}
         >
              {/* Intro Paragraph */}
           <motion.p  className="max-w-440 leading-relaxed mb-11 body-1 text-p5 text-[16px] max-md:mb-10 pb-5">
@@ -134,7 +149,7 @@ const WhyHireMe = ({index}) => {
           </motion.p>
 
                {/* Skills Grid */}
-          <motion.div variants={containerVariants} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+          <motion.div variants={containerVariants(0.3)} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
             {skills.map((skill, index) => (
                 <Tilt
                     key={index}
@@ -165,7 +180,7 @@ const WhyHireMe = ({index}) => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.6 }}
-            variants={containerVariants}
+            variants={containerVariants(0.3)}
         >
           {/* Paragraph stays animated but separate */}
           <motion.p
@@ -178,18 +193,17 @@ const WhyHireMe = ({index}) => {
 
           {/* Grid container with staggered children */}
           <motion.div
-              variants={containerVariants}
               className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-p5 text-[14px] font-bold"
           >
             {[
               { icon: <FaUser className="w-5 h-5 text-p1" />, label: "Name", value: "Mncedcy R" },
-              { icon: <SiFrontendmentor className="w-5 h-5 text-p1" />, label: "Education", value: "Assosiate Degree in Information Technology" },
+              { icon: <SiFrontendmentor className="w-5 h-5 text-p1" />, label: "Education", value: "Diploma in IT" },
               { icon: <FaBirthdayCake className="w-5 h-5 text-p1" />, label: "Age", value: "23" },
               { icon: <FaVenusMars className="w-5 h-5 text-p1" />, label: "Gender", value: "Male" },
-              { icon: <FaPhone className="w-5 h-5 text-p1" />, label: "Contact Number", value: "+268 79219725" },
+              { icon: <FaPhone className="w-5 h-5 text-p1" />, label: "Number", value: "+268 79219725" },
               { icon: <SiGmail className="w-5 h-5 text-p1" />, label: "Email", value: "thabekooloomncedcy@gmail.com" },
               { icon: <SiGooglemaps className="w-5 h-5 text-p1" />, label: "Location", value: "Nhlangano, Eswatini" },
-              { icon: <SiFrontendmentor className="w-5 h-5 text-p1" />, label: "Occupation", value: "Frontend Developer" },
+              { icon: <SiFrontendmentor className="w-5 h-5 text-p1" />, label: "Occupation", value: "Frontend Dev " },
             ].map((item, index) => (
                 <motion.div
                     key={index}
@@ -213,33 +227,41 @@ const WhyHireMe = ({index}) => {
           ref={ref}
           initial="hidden"
           animate={inView ? "show" : "hidden"}
-          variants={containerVariants}
+          variants={containerVariants(0.8)}
           className="grid grid-cols-[1fr_2px_1fr] gap-10 z-4"
       >
 
+
       {/* Left Column */}
-        <motion.div variants={itemVariants} className="flex flex-col justify-start items-start pr-15">
-          <motion.h2 variants={itemVariants} className="text-2xl font-bold text-p1 pb-7">
+        <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.4 }}
+            variants={headingVariants}
+            className="flex flex-col justify-start items-start pr-15">
+          <motion.h2  className="text-2xl font-bold text-p1 pb-7">
             Why Hire Me?
           </motion.h2>
-          <motion.p variants={itemVariants} className="max-w-440 leading-relaxed mb-11 body-1 text-p5 font-bold text-[16px] max-md:mb-10">
+          <motion.p  className="max-w-440 leading-relaxed mb-11 body-1 text-p5 font-bold text-[16px] max-md:mb-10">
             Not a man of many, hopefully my work and achievement can express the disciplined, self-driven and guy to go for/to me.
           </motion.p>
 
 
-          <motion.ul variants={itemVariants} className="flex flex-col text-[16px]">
+          <motion.ul className="flex flex-col text-[16px]">
             {["experience", "education", "skills", "about"].map((tab) => (
                 <NavLiink
                     key={tab}
+                    variants={itemVariants}
                     title={tab}
                     onClick={() => setActiveTab(tab)}
-                    isActive={activeTab === tab}/>
+                    isActive={activeTab === tab.charAt(0).toUpperCase() + tab.slice(1) }/>
             ))}
           </motion.ul>
         </motion.div>
 
         {/* Mid Column — Separator with Circle */}
-        <motion.div variants={itemVariants} className="flex flex-col justify-start items-center">
+        <motion.div
+            variants={fadeIn("bottom", "tween", 0.5, 1.25)} className="flex flex-col justify-start items-center">
           {/* Circle */}
           <motion.div variants={itemVariants} className="w-1 h-1 rounded-full bg-p1/30 "/>
           {/* Vertical Line */}
@@ -251,26 +273,23 @@ const WhyHireMe = ({index}) => {
         {/* Right Column */}
         <AnimatePresence mode="wait">
           <motion.div
-              key={activeTab}
               initial="hidden"
-              animate="show"
-              exit="hidden"
-              variants={containerVariants} // 👈 use containerVariants here for entrance
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.4 }}
+              variants={headingVariants}// 👈 use containerVariants here for entrance
               className="flex flex-col"
           >
             <motion.h2
-                variants={itemVariants}
-                className="text-2xl font-bold text-p1 pb-7 capitalize "
+                className="text-2xl font-bold text-p1 pb-7  "
             >
-              {activeTab}
+              {activeTab.charAt(0).toUpperCase() + activeTab.slice(1) }
             </motion.h2>
 
             <motion.div
-                key={activeTab}
-                initial="hidden"
+                key={activeTab} initial="hidden"
                 animate="show"
                 exit="hidden"
-                variants={containerVariants}
+                variants={fadeIn("bottom", "spring", 0.5, 2.95)}
             >
               {contentMap[activeTab]}
             </motion.div>

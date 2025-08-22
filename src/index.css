@@ -80,7 +80,7 @@
         @apply bg-s1 px-5;
     }
     body {
-        @apply font-poppins text-[12px] tracking-[-0.03em] text-s1;
+        @apply font-poppins text-[12px] tracking-[-0.03em] text-s1 overflow-x-hidden ;
     }
     li{
        @apply p-1.5 cursor-pointer;
@@ -94,7 +94,7 @@
     }
 
     .h3 {
-        @apply text-[30px] font-semibold leading-[56px] tracking-[-0.02em];
+        @apply text-[30px] font-semibold leading-[56px] ;
     }
 
 

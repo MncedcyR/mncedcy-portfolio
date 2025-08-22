@@ -8,10 +8,7 @@ import CountUp from 'react-countup';
 import { plans } from "../constrants/index.tsx";
 import React from 'react';
 import { motion } from 'framer-motion';
-import {staggerContainer} from "../utils/motion.ts";
 import { slideIn } from "../utils/motion";
-
-
 
 const Hero = () => {
     const el = useRef(null);
@@ -37,20 +34,25 @@ const Hero = () => {
         setLoopKey(k => k + 1);
     }, [monthly]);
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.8,
-                ease: 'easeInOut',
+    const containerVariants = (staggerChildren) => {
+        return {
+            hidden: {opacity: 0},
+            show: {
+                opacity: 1,
+                transition: {
+                    staggerChildren: staggerChildren,
+                    ease: 'easeInOut',
+                },
             },
-        },
+        }
     };
+
 
     const itemVariants = {
         hidden: { opacity: 0, y: 20 },
         show: { opacity: 1, y: 0 },
+        duration: 0.2,
+        ease: 'easeInOut',
     };
 
 
@@ -72,26 +74,24 @@ const Hero = () => {
     return (
         <section className="relative pt-40 pb-10">
             <Element name="hero">
-                <div className="container">
+                <motion.div
+                    variants={containerVariants(0.3)}
+                    initial="hidden"
+                    animate="show"
+                    className="container">
                     <div className="grid  grid-cols-2 max-lg:flex-col gap-0">
                         <motion.div
-                            initial={{ opacity: 0, y: 40 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, ease: 'easeOut' }}
                             className="relative max-lg:top-140 w-150"
                         >
                             {/* Your content goes here */}
                             <motion.div
-                                variants={containerVariants}
-                                initial="hidden"
-                                animate="show"
                                 className="relative max-lg:top-140 w-150"
                             >
-                                <motion.div variants={itemVariants} className="caption small-2 uppercase text-p1 font-bold">
+                                <motion.div variants={itemVariants} className="caption small-2 uppercase text-p1 font-bold letter-spacing-[10px]">
                                     Hello , Hi , You've Just
                                 </motion.div>
 
-                                <motion.h1 variants={itemVariants} className="mb-6 h1 text-p4 text-[35px] font-bold ...">
+                                <motion.h1 variants={itemVariants} className="mb-6 h1 text-p4 text-[35px] font-bold letter-spacing-[10px]">
                                     Meet Mncedcy R ,To You I'm a <br />
                                     <span className="auto-type text-blue-500 font-bold inline-block" ref={el} />
                                 </motion.h1>
@@ -136,7 +136,7 @@ const Hero = () => {
                                                 </li>
                                                 <li>
                                                     <a
-                                                        href="https://facebook.com/mncedcy-portfolio"
+                                                        href="https://facebook.com/mncedcy"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         aria-label="Facebook"
@@ -173,7 +173,7 @@ const Hero = () => {
                             </motion.div>
                         </motion.div>
                         <motion.div
-                            variants={slideIn("right", "tween", 0.3, 1.6)}
+                            variants={slideIn("right", "tween", 0.3, 2.3)}
                             initial="hidden"
                             whileInView="show"
                             viewport={{ once: true, amount: 0.25 }}
@@ -192,14 +192,12 @@ const Hero = () => {
                         </motion.div>
 
                     </div>
-                    <div className="relative w-full mt-15">
+                    <motion.div
+                        variants={itemVariants}
+                        className="relative w-full mt-15">
                         <motion.div
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.4 }}
-                            variants={headingVariants}
                             className="relative grid grid-cols-4   w-full py-3 pl-20 rounded-xl bg-s2 backdrop-blur-[2px]
-                         shadow-[0_0_15px_2px_rgba(0,191,255,0.9)] "
+                                    shadow-[0_0_15px_2px_rgba(0,191,255,0.9)] "
                             style={{ filter: "url(#neonGlow)" }}
                         >
                             {plans.map((plan, index) => (
@@ -286,8 +284,8 @@ const Hero = () => {
                                 </React.Fragment>
                             ))}
                         </motion.div>
-                        </div>
-                    </div>
+                        </motion.div>
+                    </motion.div>
             </Element>
         </section>
     );

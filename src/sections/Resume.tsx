@@ -3,8 +3,15 @@ import { useState } from "react";
 import WhyHireMe from "./WhyHireMe.tsx";
 import SectionWrapper from "../hoc/SectionWrapper.tsx";
 import { motion } from "framer-motion";
+import {useInView} from "react-intersection-observer";
 
 const Resume = () => {
+
+
+  const [ref, inView] = useInView({
+    triggerOnce: false, // 👈 allow re-triggering if needed
+    threshold: 0.0,
+  });
   const [isOpen, setIsOpen] = useState(false);
 
   const headingVariants = {
@@ -20,28 +27,25 @@ const Resume = () => {
   };
 
   return (
-      <section className="relative">
+      <section
+          ref={ref}
+          animate={inView ? "show" : "hidden"}
+          className="relative">
         <Element name="resume">
           <div className="container">
             <div className="pricing-head_before relative">
               <motion.h3
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true, amount: 0.4 }}
+                  viewport={{ once: false, amount: 0.4 }}
                   variants={headingVariants}
-                  className="h3 mx-auto font-bold mt-14 mb-7 max-w-fit text-p4 border-b-1 border-p1/30"
+                  className="h3 mx-auto font-bold mt-14 mb-7 max-w-fit text-p4 tracking-[2px] border-b-1 border-p1/30 "
                   style={{ filter: "url(#neonGlow)" }}
               >
-                <span className="text-p1">My</span> Resume
+                <span className="text-p1 tracking-[2px]">My</span> Resu<span className="text-p1 tracking-[2px]">me</span>
               </motion.h3>
-
               {/* Optional: Wrap WhyHireMe with motion.div if needed */}
-              <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  viewport={{ once: true }}
-              >
+              <motion.div>
                 <WhyHireMe />
               </motion.div>
             </div>

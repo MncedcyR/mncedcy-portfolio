@@ -3,6 +3,8 @@ import {useState,useEffect} from "react";
 import clsx from "clsx";
 import {Marker} from "../components/Marker.tsx";
 import Button from "../components/Button.tsx";
+import {motion} from "framer-motion";
+import {zoomIn} from "../utils/motion.ts";
 
 
 
@@ -41,7 +43,7 @@ const Header = () => {
 
 
     return (
-        <header
+        <motion.header
             className={clsx(
                 "fixed top-0 left-0 z-50 w-full py-3 transition-all duration-500 max-lg:py-4",
                 hasScroll && "py-2 bg-black-100 backdrop-blur-[8px]",
@@ -53,11 +55,11 @@ const Header = () => {
                     isOpen ? "max-lg:opacity-100" : "max-lg:pointer-events-none",
                 )}
             >
-            <div className="container flex justify-between items-center px-16">
-                <h1 className="text-white font-mono font-bold text-[18px]">
+            <motion.div className="container flex justify-between items-center px-16">
+                <motion.h1  variants={zoomIn(1,1)} className="text-white font-mono font-bold text-[18px]">
                     <span className="text-p1 font-mono text-[18px] font-bold font-stretch-condensed m-2">
                         Dev</span>
-                        Mncedcy R</h1>
+                        Mncedcy R</motion.h1>
 
                 <span className="py-2"><Marker /></span>
                     <ul className="flex max-lg:block max-lg:px-12 border-1 border-s3 rounded-7xl ">
@@ -74,9 +76,9 @@ const Header = () => {
                 <Marker />
                 <Button icon='/hireme.svg'>HIRE ME</Button>
 
+            </motion.div>
             </div>
-            </div>
-        </header>
+        </motion.header>
     );
 }
 
