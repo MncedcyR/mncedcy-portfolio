@@ -72,7 +72,7 @@ const Hero = () => {
 
     // @ts-ignore
     return (
-        <section className="relative pt-40 pb-10">
+        <section className="relative pt-35 pb-10">
             <Element name="hero">
                 <motion.div
                     variants={containerVariants(0.3)}
@@ -177,7 +177,7 @@ const Hero = () => {
                             initial="hidden"
                             whileInView="show"
                             viewport={{ once: true, amount: 0.25 }}
-                            className="hero-img max-lg:absolute max-lg:top-40 max-lg:left-20"
+                            className="pricing-head_before hero-img max-lg:absolute max-lg:top-40 max-lg:left-20"
                         >
                             <div className="relative flex justify-center items-center overflow-hidden size-80
                   rounded-full p-[6px] card ring-[1px]
@@ -193,7 +193,9 @@ const Hero = () => {
 
                     </div>
                     <motion.div
-                        variants={itemVariants}
+                        initial={{opacity:0,scale:0.5}}
+                        animate={{opacity:1,scale:1}}
+                        transition={{delay:1, duration:2,ease:"easeOut"}}
                         className="relative w-full mt-15">
                         <motion.div
                             className="relative grid grid-cols-4   w-full py-3 pl-20 rounded-xl bg-s2 backdrop-blur-[2px]

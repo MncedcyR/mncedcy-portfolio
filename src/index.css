@@ -94,7 +94,7 @@
     }
 
     .h3 {
-        @apply text-[30px] font-semibold leading-[56px] ;
+        @apply text-4xl font-semibold leading-[56px] ;
     }
 
 

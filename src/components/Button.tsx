@@ -11,7 +11,7 @@ const Button = ({
                 }) => {
     const Inner = () => (
         <>
-      <span className="relative flex items-center min-h-[40px] px-4 g4 rounded-2xl inner-before group-hover:before:opacity-100 overflow-hidden">
+      <span className="relative flex items-center min-h-[40px] w-fit px-4 g4 rounded-2xl inner-before  group-hover:before:opacity-100 overflow-hidden">
         <span className="absolute -left-[1px]">
           <Marker markerFill={markerFill} />
         </span>
@@ -35,7 +35,7 @@ const Button = ({
     return href ? (
         <a
             className={clsx(
-                "relative p-0.5 g5 rounded-2xl shadow-500 group",
+                "relative p-0.5 g5 rounded-2xl shadow-500 group cursor-pointer",
                 containerClassName,
             )}
             href={href}
@@ -45,7 +45,7 @@ const Button = ({
     ) : (
         <button
             className={clsx(
-                "relative p-0.5 g5 rounded-2xl shadow-500 group",
+                "relative p-0.5 g5 rounded-2xl shadow-500 group flex items-center justify-center cursor-pointer",
                 containerClassName,
             )}
             onClick={onClick}

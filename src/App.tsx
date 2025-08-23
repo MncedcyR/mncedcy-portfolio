@@ -2,6 +2,7 @@ import Header from './sections/Header.tsx'
 import Hero from "./sections/Hero.tsx";
 import Resume from "./sections/Resume.tsx";
 import Projects from "./components/Projects.tsx";
+import Contact from "./sections/Contact.tsx";
 
 function App() {
 
@@ -12,8 +13,8 @@ function App() {
         <Hero />
         <Resume />
           <Projects/>
+          <Contact/>
     </main>
-
   )
 }
 
