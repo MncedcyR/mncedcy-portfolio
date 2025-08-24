@@ -59,14 +59,18 @@ const Header = () => {
                 <motion.h1
                     initial={{opacity:0,scale:0.5}}
                     animate={{opacity:1,scale:1}}
-                    transition={{delay:1, duration:2,ease:"easeOut"}}
+                    transition={{delay:0.5, duration:2,ease:"easeOut"}}
                     className="text-white font-mono font-bold text-[18px]">
                     <span className="text-p1 font-mono text-[18px] font-bold font-stretch-condensed m-2">
                         Dev</span>
                         Mncedcy R</motion.h1  >
 
                 <span className="py-2"><Marker /></span>
-                    <ul className="flex max-lg:block max-lg:px-12 border-1 border-s3 rounded-7xl ">
+                    <motion.ul
+                        initial={{opacity:0,scale:0.5}}
+                        animate={{opacity:1,scale:1}}
+                        transition={{delay:1, duration:2,ease:"easeOut"}}
+                        className="flex max-lg:block max-lg:px-12 border-1 border-s3 rounded-7xl ">
                         <li className="nav-li">
                             <NavLink title="hero" />
                             <div className="dot" />
@@ -76,9 +80,15 @@ const Header = () => {
                             <div className="dot" />
                             <NavLink title="contacts" />
                         </li>
-                </ul>
+                </motion.ul>
                 <Marker />
-                <Button icon='/hireme.svg'>HIRE ME</Button>
+                <motion.div
+                    initial={{opacity:0,scale:0.5}}
+                    animate={{opacity:1,scale:1}}
+                    transition={{delay:1.5, duration:2,ease:"easeOut"}}>
+                    <Button icon='/hireme.svg'>HIRE ME</Button>
+                </motion.div>
+
 
             </motion.div>
             </div>

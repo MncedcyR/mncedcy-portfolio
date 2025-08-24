@@ -46,11 +46,11 @@ const Single = ({ item}) => {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                     >
                         {/* Image Block */}
-                        <motion.div className="flex-1 bg-p1 rounded-3xl overflow-hidden">
+                        <motion.div className="flex-1 bg-s2 rounded-[8px] overflow-hidden shadow-[0_0_8px_1px_rgba(0,191,255,0.9)] w-full h-full">
                             <img
                                 src={item.img}
                                 alt=""
-                                className="w-full h-full object-cover rounded-3xl"
+                                className="w-[700px] h-[300px] object-fill rounded-[8px]"
                             />
                         </motion.div>
 

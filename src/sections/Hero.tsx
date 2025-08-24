@@ -114,7 +114,7 @@ const Hero = () => {
                                     <ul className="flex space-x-4 text-p1 ">
                                                 <Button icon="/downloady.svg">Download CV</Button>
                                                 <li>
-                                                    <a href="https://github.com/your-username"
+                                                    <a href="https://github.com/MncedcyR/mncedcy-portfolio.git"
                                                        target="_blank"
                                                         rel="noopener noreferrer"
                                                         aria-label="GitHub"
@@ -125,7 +125,7 @@ const Hero = () => {
                                                 </li>
                                                 <li>
                                                     <a
-                                                        href="https://wa.me/+26876401948"
+                                                        href="https://wa.me/+26879219745"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         aria-label="WhatsApp"
@@ -136,7 +136,7 @@ const Hero = () => {
                                                 </li>
                                                 <li>
                                                     <a
-                                                        href="https://facebook.com/mncedcy"
+                                                        href="https://facebook.com/Mncedcy R Thabekoolo"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         aria-label="Facebook"
@@ -173,29 +173,27 @@ const Hero = () => {
                             </motion.div>
                         </motion.div>
                         <motion.div
-                            variants={slideIn("right", "tween", 0.3, 2.3)}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true, amount: 0.25 }}
+                            initial={{opacity:0,x:300, scale:0.25}}
+                            animate={{opacity:1,scale:1,x:0,y:0}}
+                            transition={{duration:2,ease:"easeOut"}}
                             className="pricing-head_before hero-img max-lg:absolute max-lg:top-40 max-lg:left-20"
                         >
-                            <div className="relative flex justify-center items-center overflow-hidden size-80
-                  rounded-full p-[6px] card ring-[1px]
-                  shadow-[0_0_25px_5px_rgba(0,191,255,0.9)]">
+                            <div className="relative flex justify-center items-center overflow-hidden size-80 rounded-full p-[6px] card ring-[1px] shadow-[0_0_25px_5px_rgba(0,191,255,0.9)]">
                                 <img
                                     src="/mnceX.JPG"
                                     alt="hero"
-                                    className="z-[1] w-full h-full rounded-full object-cover
-                 shadow-[0_15px_30px_-5px_rgba(151,65,252,0.2)]"
+                                    className="z-[1] w-full h-full rounded-full object-cover shadow-[0_15px_30px_-5px_rgba(151,65,252,0.2)]"
                                 />
                             </div>
                         </motion.div>
 
                     </div>
                     <motion.div
+                        viewport={{ once: false}}
                         initial={{opacity:0,scale:0.5}}
                         animate={{opacity:1,scale:1}}
-                        transition={{delay:1, duration:2,ease:"easeOut"}}
+                        whileInView="visible"
+                        transition={{delay:2, duration:2,ease:"easeOut"}}
                         className="relative w-full mt-15">
                         <motion.div
                             className="relative grid grid-cols-4   w-full py-3 pl-20 rounded-xl bg-s2 backdrop-blur-[2px]

@@ -1,4 +1,4 @@
-import {motion} from "framer-motion";
+import {motion, useScroll} from "framer-motion";
 import { Element } from "react-scroll";
 import {useInView} from "react-intersection-observer";
 import {useSpring} from "framer-motion";
@@ -21,52 +21,30 @@ const headingVariants = {
 };
 
 const Projects = () => {
-
-    const refx = useRef(null);
+    const ref = useRef(null);
     const scrollRef = useRef<HTMLDivElement>(null);
-    const [scrollX, setScrollX] = useState(0);
 
-
-    const [ref, inView] = useInView({
-        triggerOnce: false, // 👈 allow re-triggering if needed
-        threshold: 0.0,
+    const { scrollXProgress } = useScroll({
+        target: ref,
+        offset: ["start start", "end end"],
     });
 
-    useEffect(() => {
-        const el = scrollRef.current;
-        if (!el) return;
 
-        let frameId: number;
-
-        const updateScroll = () => {
-            const maxScroll = el.scrollWidth - el.clientWidth;
-            const currentScroll = el.scrollLeft;
-            const progress = maxScroll > 0 ? currentScroll / maxScroll : 0;
-            setScrollX(progress);
-
-            frameId = requestAnimationFrame(updateScroll);
-        };
-
-        frameId = requestAnimationFrame(updateScroll);
-
-        return () => cancelAnimationFrame(frameId);
-    }, []);
-
-    const scaleX = useSpring(scrollX, {
+    const scaleX = useSpring(scrollXProgress, {
         stiffness: 100,
         damping: 100,
     });
+
+
 
 
     const title = "</>"
     return (
             <motion.section
                 ref={ref}
-                animate={inView ? "show" : "hidden"}
                 className="relative">
                 <Element name="Projects">
-                    <div className="container"
-                    ref={refx}>
+                    <div className="container">
                         <div className="relative mt-10">
                             <motion.div
                                 initial="hidden"
@@ -86,9 +64,11 @@ const Projects = () => {
                                         <h1 className="text-p4 font-bold">Projects</h1>
                                     </div>
                                 </motion.h2>
-                                <motion.div   className="w-full h-0.5 bg-p1 mb-20 "  />
+                                <motion.div
+                                    style={{ scaleX: scrollXProgress}}
+                                    className="w-full h-0.5 bg-p1 mb-20 origin-left"
+                                />
                             </motion.div>
-
                             {/* 👇 Horizontal scroll container */}
                             <Single items={items} scrollRef={scrollRef} />
                         </div>
