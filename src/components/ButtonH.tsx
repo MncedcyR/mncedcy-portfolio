@@ -1,7 +1,14 @@
 import clsx from "clsx";
-import { Marker } from "./Marker.jsx";
+import type { MouseEventHandler, ReactNode } from "react";
 
-const Button = ({icon, children, href, containerClassName, onClick, markerFill,}) => {
+type ButtonProps = {
+    icon?: string;
+    children: ReactNode;
+    containerClassName?: string;
+    onClick?: MouseEventHandler<HTMLButtonElement>;
+};
+
+const Button = ({icon, children, containerClassName, onClick}: ButtonProps) => {
     const Inner = () => (
         <>
       <span className="relative flex items-center min-h-[30px] px-4 g7 rounded-2xl  group-hover:before:opacity-100 overflow-hidden">

@@ -33,7 +33,11 @@
 //     },
 // });
 
-export const textVariant = (delay) => {
+import type { Transition, Variants } from "framer-motion";
+
+type Direction = "left" | "right" | "up" | "down" | "bottom";
+
+export const textVariant = (delay?: number): Variants => {
     return {
         hidden: {
             y: -50,
@@ -51,7 +55,7 @@ export const textVariant = (delay) => {
     };
 };
 
-export const fadeIn = (direction, type, delay, duration) => {
+export const fadeIn = (direction: Direction, type: Transition["type"], delay: number, duration: number): Variants => {
     return {
         hidden: {
             x: direction === "left" ? 100 : direction === "right" ? -100 : 0,
@@ -72,7 +76,7 @@ export const fadeIn = (direction, type, delay, duration) => {
     };
 };
 
-export const zoomIn = (delay, duration) => {
+export const zoomIn = (delay: number, duration: number): Variants => {
     return {
         hidden: {
             scale: 0,
@@ -91,7 +95,7 @@ export const zoomIn = (delay, duration) => {
     };
 };
 
-export const slideIn = (direction, type, delay, duration) => {
+export const slideIn = (direction: Direction, type: Transition["type"], delay: number, duration: number): Variants => {
     return {
         hidden: {
             x: direction === "left" ? "-100%" : direction === "right" ? "100%" : 0,
@@ -110,29 +114,26 @@ export const slideIn = (direction, type, delay, duration) => {
     };
 };
 
-export const staggerContainer = (staggerChildren, delayChildren) => {
+export const staggerContainer = (staggerChildren?: number, delayChildren = 0): Variants => {
     return {
         hidden: {},
         show: {
             transition: {
                 staggerChildren: staggerChildren,
-                delayChildren: delayChildren || 0,
+                delayChildren,
             },
         },
     };
 };
 
-
- export const headingVariants = () => {
-     return {
-         hidden: { opacity: 0, y: -40 },
-         visible: {
-             opacity: 1,
-             y: 0,
-             transition: {
-                 duration: 0.8,
-                 ease: "easeOut",
-             },
-         },
-     };
+export const headingVariants: Variants = {
+    hidden: { opacity: 0, y: -40 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.8,
+            ease: "easeOut",
+        },
+    },
 };

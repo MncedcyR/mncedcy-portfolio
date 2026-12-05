@@ -1,13 +1,14 @@
 import {motion} from "framer-motion";
 import { FaArrowAltCircleRight ,FaArrowAltCircleLeft} from 'react-icons/fa';
-import { useRef} from "react";
-import {items} from "../constrants";
+import type { RefObject } from "react";
+import type { items as projects } from "../constrants";
 
+type SingleProps = {
+    items: typeof projects;
+    scrollRef: RefObject<HTMLDivElement | null>;
+};
 
-const Single = ({ item}) => {
-    const scrollRef = useRef<HTMLDivElement>(null);
-
-
+const Single = ({ items, scrollRef }: SingleProps) => {
     const scrollLeft = () => {
         scrollRef.current?.scrollBy({
             left: -1024,
@@ -37,9 +38,9 @@ const Single = ({ item}) => {
                 ref={scrollRef}
                 className="flex flex-row overflow-hidden scroll-smooth snap-x snap-mandatory no-scrollbar z-[-10]"
             >
-                {items.map((item, index) => (
+                {items.map((item) => (
                     <motion.div
-                        key={index}
+                        key={item.id}
                         className="w-[1024px] flex-shrink-0 flex  px-20 mb-30 gap-10 overflow-hidden "
                         initial={{ opacity: 0, x: 100 }}
                         whileInView={{ opacity: 1, x: 0 }}

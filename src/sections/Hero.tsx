@@ -7,34 +7,15 @@ import ButtonH from "../components/ButtonH.tsx";
 import CountUp from 'react-countup';
 import { plans } from "../constrants/index.tsx";
 import React from 'react';
-import { motion } from 'framer-motion';
-import { slideIn } from "../utils/motion";
+import { motion, type Variants } from 'framer-motion';
 
 const Hero = () => {
-    const el = useRef(null);
-    const [monthly, setMonthly] = useState(false);
-
-    const headingVariants = {
-        hidden: { opacity: 0, y: -40 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.8,
-                ease: "easeOut",
-            },
-        },
-    };
+    const el = useRef<HTMLSpanElement>(null);
 
     // Changing this value forces <CountUp> to restart
     const [loopKey, setLoopKey] = useState(0);
 
-    // Whenever the billing cycle flips, restart immediately
-    useEffect(() => {
-        setLoopKey(k => k + 1);
-    }, [monthly]);
-
-    const containerVariants = (staggerChildren) => {
+    const containerVariants = (staggerChildren: number): Variants => {
         return {
             hidden: {opacity: 0},
             show: {
@@ -48,15 +29,15 @@ const Hero = () => {
     };
 
 
-    const itemVariants = {
+    const itemVariants: Variants = {
         hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0 },
-        duration: 0.2,
-        ease: 'easeInOut',
+        show: { opacity: 1, y: 0, transition: { duration: 0.2, ease: 'easeInOut' } },
     };
 
 
     useEffect(() => {
+        if (!el.current) return;
+
         const typed = new Typed(el.current, {
             strings: ["Software Engineer", "Web Developer", "Cloud Developer","Freelancer"],
             typeSpeed: 150,
@@ -70,7 +51,6 @@ const Hero = () => {
     }, []);
 
 
-    // @ts-ignore
     return (
         <section className="relative pt-35 pb-10">
             <Element name="hero">
@@ -205,9 +185,9 @@ const Hero = () => {
                                     <div className="flex flex-col items-start text-white font-bold font-stretch-condensed font-mono ">
                                         <div className="text-2xl">
                                             <CountUp
-                                                key={`exp-${monthly}-${loopKey}-${index}`}
+                                                key={`exp-${loopKey}-${index}`}
                                                 start={plan.initialValue}
-                                                end={monthly ? plan.initialValue : plan.yearsOfExpirience}
+                                                end={plan.yearsOfExpirience}
                                                 duration={10}
                                                 preserveValue
                                                 onEnd={() => {
@@ -225,9 +205,9 @@ const Hero = () => {
                                     <div className="flex flex-col items-start text-white font-bold font-mono ">
                                         <div className="text-3xl">
                                             <CountUp
-                                                key={`proj-${monthly}-${loopKey}-${index}`}
+                                                key={`proj-${loopKey}-${index}`}
                                                 start={plan.initialValue}
-                                                end={monthly ? plan.initialValue : plan.completedProjects}
+                                                end={plan.completedProjects}
                                                 duration={10}
                                                 preserveValue
                                                 onEnd={() => {
@@ -244,9 +224,9 @@ const Hero = () => {
                                     <div className="flex flex-col items-start text-white font-bold font-mono ">
                                         <div className="text-3xl">
                                             <CountUp
-                                                key={`commit-${monthly}-${loopKey}-${index}`}
+                                                key={`commit-${loopKey}-${index}`}
                                                 start={plan.initialValue}
-                                                end={monthly ? plan.initialValue : plan.codeCommit}
+                                                end={plan.codeCommit}
                                                 duration={10}
                                                 preserveValue
                                                 useEasing={false}
@@ -266,9 +246,9 @@ const Hero = () => {
                                         <div className="text-3xl">
                                             ~
                                             <CountUp
-                                                key={`client-${monthly}-${loopKey}-${index}`}
+                                                key={`client-${loopKey}-${index}`}
                                                 start={plan.initialValue}
-                                                end={monthly ? plan.initialValue : plan.clients}
+                                                end={plan.clients}
                                                 duration={10}
                                                 preserveValue
                                                 onEnd={() => {

@@ -1,36 +1,12 @@
 import { Element } from "react-scroll";
-import { useState } from "react";
 import WhyHireMe from "./WhyHireMe.tsx";
 import SectionWrapper from "../hoc/SectionWrapper.tsx";
 import { motion } from "framer-motion";
-import {useInView} from "react-intersection-observer";
+import { headingVariants } from "../utils/motion.ts";
 
 const Resume = () => {
-
-
-  const [ref, inView] = useInView({
-    triggerOnce: false, // 👈 allow re-triggering if needed
-    threshold: 0.0,
-  });
-  const [isOpen, setIsOpen] = useState(false);
-
-  const headingVariants = {
-    hidden: { opacity: 0, y: -40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-      },
-    },
-  };
-
   return (
-      <section
-          ref={ref}
-          animate={inView ? "show" : "hidden"}
-          className="relative">
+      <section className="relative">
         <Element name="resume">
           <div className="container">
             <div className=" relative">
@@ -58,4 +34,5 @@ const Resume = () => {
   );
 };
 
-export default SectionWrapper(Resume, "resume");
+const WrappedResume = SectionWrapper(Resume, "resume");
+export default WrappedResume;
