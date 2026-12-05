@@ -1,19 +1,7 @@
 import { Element } from "react-scroll";
-import Button from "../components/Button.tsx";
 import { motion } from "framer-motion";
 import SequentialSVGs from "../components/ SequentialSVGs.tsx";
-
-const headingVariants = {
-    hidden: { opacity: 0, y: -40 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.8,
-            ease: "easeOut",
-        },
-    },
-};
+import { headingVariants } from "../utils/motion.ts";
 
 const Contact = () => {
     return (

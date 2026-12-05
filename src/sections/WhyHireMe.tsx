@@ -6,7 +6,7 @@ import { FaUser, FaBirthdayCake, FaVenusMars, FaPhone } from 'react-icons/fa';
 import { motion,AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SectionWrapper from "../hoc/SectionWrapper.tsx";
-import {fadeIn} from "../utils/motion.ts";
+import { fadeIn, headingVariants, staggerContainer as containerVariants } from "../utils/motion.ts";
 import Tilt from 'react-parallax-tilt';
 
 
@@ -16,37 +16,15 @@ const skills = [
   { name: "HTML", icon: <FaHtml5 /> }, { name: "C++", icon: <SiCplusplus /> }, { name: "TypeScript", icon: <SiTypescript /> },
 ];
 
-const WhyHireMe = ({index}) => {
-  const [activeTab, setActiveTab] = useState("experience");
+const tabs = ["experience", "education", "skills", "about"] as const;
+
+const WhyHireMe = () => {
+  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>("experience");
 
   const [ref, inView] = useInView({
     triggerOnce: false, // 👈 allow re-triggering if needed
     threshold: 0.0,
   });
-
-  const containerVariants = (staggerChildren) => {
-    return {
-      hidden: {},
-      show: {
-        transition: {
-          staggerChildren: staggerChildren,
-        },
-      },
-    }
-
-  };
-
-  const headingVariants = {
-    hidden: { opacity: 0, y: -40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-      },
-    },
-  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -248,13 +226,12 @@ const WhyHireMe = ({index}) => {
 
 
           <motion.ul className="flex flex-col text-[16px]">
-            {["experience", "education", "skills", "about"].map((tab) => (
+            {tabs.map((tab) => (
                 <NavLiink
                     key={tab}
-                    variants={itemVariants}
                     title={tab}
                     onClick={() => setActiveTab(tab)}
-                    isActive={activeTab === tab.charAt(0).toUpperCase() + tab.slice(1) }/>
+                    isActive={activeTab === tab}/>
             ))}
           </motion.ul>
         </motion.div>
@@ -299,4 +276,5 @@ const WhyHireMe = ({index}) => {
   );
 };
 
-export default SectionWrapper(WhyHireMe,"WhyHireMe") ;
+const WrappedWhyHireMe = SectionWrapper(WhyHireMe, "WhyHireMe");
+export default WrappedWhyHireMe;

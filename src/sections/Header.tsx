@@ -4,7 +4,6 @@ import clsx from "clsx";
 import {Marker} from "../components/Marker.tsx";
 import Button from "../components/Button.tsx";
 import {motion} from "framer-motion";
-import {zoomIn} from "../utils/motion.ts";
 
 
 
@@ -25,8 +24,7 @@ const Header = () => {
         };
     }, []);
 
-    // @ts-ignore
-    const NavLink = ({ title }) => (
+    const NavLink = ({ title }: { title: string }) => (
 
         <LinkScroll
             onClick={() => setIsOpen(false)}

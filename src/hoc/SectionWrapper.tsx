@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
+import type { ComponentType } from "react";
 
 import { staggerContainer } from "../utils/motion";
 
-const StarWrapper = (Component, idName) =>
+const StarWrapper = (Component: ComponentType, idName: string) =>
     function HOC() {
         return (
             <motion.section
